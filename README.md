@@ -2,7 +2,7 @@
 
 An interactive **Discounted Cash Flow (DCF)** analysis tool for stock valuation, built with Python and Streamlit. Combines rigorous financial modeling with ML-based revenue forecasting.
 
-**🔗 [Live Dashboard](https://dcfvaluation-ayush.streamlit.app/)** 
+**🔗 [Live Dashboard](https://dcfvaluation-ayush1.streamlit.app/)** 
 
 ---
 
@@ -23,7 +23,7 @@ This project demonstrates **end-to-end financial analysis and software engineeri
 
 ## 🚀 Live Demo
 
-**[Open Dashboard](https://dcfvaluation-ayush.streamlit.app/)**
+**[Open Dashboard](https://dcfvaluation-ayush1.streamlit.app/)**
 
 ### How to Use
 
@@ -377,7 +377,7 @@ Possible improvements to the model:
 
 ## 🔗 Links
 
-- **Live Dashboard**: https://dcfvaluation-ayush.streamlit.app/
+- **Live Dashboard**: https://dcfvaluation-ayush1.streamlit.app/
 - **GitHub Repository**: https://github.com/ayush-path/dcf-valuation
 - **Author**: [Ayush Pallod](https://www.linkedin.com/in/ayushpallod/)
 
@@ -427,4 +427,4 @@ Actively exploring roles in **quantitative analysis, equity research, or fintech
 **⭐ If you found this useful, please star the [repository](https://github.com/ayush-path/dcf-valuation)!**
 
 ---
-**Live Dashboard**: [https://dcfvaluation-ayush.streamlit.app/](https://dcfvaluation-ayush.streamlit.app/)
+**Live Dashboard**: [https://dcfvaluation-ayush1.streamlit.app/](https://dcfvaluation-ayush1.streamlit.app/)
