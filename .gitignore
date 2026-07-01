@@ -1,0 +1,9 @@
+dcf_venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+.vscode/
+.idea/
