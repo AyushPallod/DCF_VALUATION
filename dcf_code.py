@@ -29,7 +29,7 @@ warnings.filterwarnings('ignore')
 # CONFIG: All parameters in one place (easy to adjust for interviews)
 # ============================================================================
 
-COMPANY_TICKER = "MSFT"
+COMPANY_TICKER = "SETL.NS"
 FORECAST_YEARS = 10
 TERMINAL_GROWTH_RATE = 0.025  # 2.5% perpetual growth
 WACC_BASE = 0.082  # Weighted Average Cost of Capital (8.2%)
@@ -102,6 +102,10 @@ print("\n[STEP 3] ML-based revenue forecasting...")
 revenue_data = history_df['Revenue'].values
 years_historical = np.arange(len(revenue_data))
 
+valid_mask = ~np.isnan(revenue_data)
+revenue_data_clean = revenue_data[valid_mask]
+years_historical_clean = years_historical[valid_mask]
+
 # Try ARIMA(1,1,1) - common for revenue data
 try:
     arima_model = ARIMA(revenue_data, order=(1, 1, 1))
@@ -115,8 +119,8 @@ except:
 
 # Linear regression as backup/ensemble
 lr_model = LinearRegression()
-lr_model.fit(years_historical.reshape(-1, 1), revenue_data)
-lr_forecast = lr_model.predict(np.arange(len(revenue_data), len(revenue_data) + FORECAST_YEARS).reshape(-1, 1))
+lr_model.fit(years_historical_clean.reshape(-1, 1), revenue_data_clean)
+lr_forecast = lr_model.predict(np.arange(len(revenue_data_clean), len(revenue_data_clean) + FORECAST_YEARS).reshape(-1, 1))
 
 # Ensemble: Average ARIMA and Linear Regression
 if arima_revenue is not None:
@@ -124,7 +128,7 @@ if arima_revenue is not None:
 else:
     forecast_revenue = lr_forecast
 
-print(f"✓ Linear Regression fitted (R² = {lr_model.score(years_historical.reshape(-1, 1), revenue_data):.4f})")
+print(f"✓ Linear Regression fitted (R² = {lr_model.score(years_historical_clean.reshape(-1, 1), revenue_data_clean):.4f})")
 print(f"\nRevenue Forecast (Base Case):")
 print(f"  Year 1: ${forecast_revenue[0]:.2f}B")
 print(f"  Year 5: ${forecast_revenue[4]:.2f}B")
